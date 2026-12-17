@@ -85,7 +85,10 @@ export async function refreshDatabricksData():
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:8000/api/snapshot',
+      (window.location.hostname === 'localhost' ||
+       window.location.hostname === '127.0.0.1')
+        ? 'http://127.0.0.1:8000/api/snapshot'
+        : 'https://commerceiq-cloud-api.onrender.com/api/snapshot',
       {
         signal: controller.signal,
         cache: 'no-store',
@@ -161,3 +164,4 @@ export async function refreshDatabricksData():
     window.clearTimeout(timeout)
   }
 }
+
