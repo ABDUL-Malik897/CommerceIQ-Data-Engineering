@@ -1,0 +1,15 @@
+﻿.env
+.env.*
+.venv/
+venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.log
+.databrickscfg
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
